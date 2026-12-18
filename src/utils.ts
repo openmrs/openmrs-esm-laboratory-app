@@ -27,6 +27,34 @@ export function formatUrgencyLabel(
   }
 }
 
+/**
+ * Returns the translated label of an order's fulfiller status. Statuses without a translation key
+ * fall back to the status name in sentence case.
+ */
+export function formatFulfillerStatusLabel(status: string | null | undefined, t: TFunction): string {
+  switch (status) {
+    case null:
+    case undefined:
+      return t('orderNotPicked', 'Order not picked');
+    case 'RECEIVED':
+      return t('fulfillerStatusReceived', 'Received');
+    case 'IN_PROGRESS':
+      return t('fulfillerStatusInProgress', 'In progress');
+    case 'ON_HOLD':
+      return t('fulfillerStatusOnHold', 'On hold');
+    case 'EXCEPTION':
+      return t('fulfillerStatusException', 'Exception');
+    case 'COMPLETED':
+      return t('fulfillerStatusCompleted', 'Completed');
+    case 'DECLINED':
+      return t('fulfillerStatusDeclined', 'Declined');
+    case 'DRAFT':
+      return t('fulfillerStatusDraft', 'Draft');
+    default:
+      return capitalize(status.replace(/_/g, ' ').toLowerCase());
+  }
+}
+
 export const getPatientIdentifier = (
   patient: Patient | undefined,
   patientIdIdentifierTypeUuid: string,

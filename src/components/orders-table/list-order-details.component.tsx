@@ -10,9 +10,8 @@ import {
   StructuredListWrapper,
   Tag,
 } from '@carbon/react';
-import { capitalize } from 'lodash-es';
 import { ExtensionSlot, formatDate, parseDate } from '@openmrs/esm-framework';
-import { urgencyTagType, formatUrgencyLabel } from '../../utils';
+import { urgencyTagType, formatUrgencyLabel, formatFulfillerStatusLabel } from '../../utils';
 import { type GroupedOrders } from '../../types';
 import styles from './list-order-details.scss';
 
@@ -75,7 +74,7 @@ const ListOrderDetails: React.FC<ListOrdersDetailsProps> = ({ groupedOrders }) =
                     className={styles.statusPill}
                     data-status={(order.fulfillerStatus ?? 'Order not picked').replace('_', ' ')}
                   >
-                    {capitalize(order.fulfillerStatus?.replace('_', ' ')) || t('orderNotPicked', 'Order not picked')}
+                    {formatFulfillerStatusLabel(order.fulfillerStatus, t)}
                   </div>
                 }
               />
