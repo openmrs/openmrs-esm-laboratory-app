@@ -7,7 +7,6 @@ import {
   Layer,
   OverflowMenu,
   OverflowMenuItem,
-  Pagination,
   Table,
   TableBody,
   TableCell,
@@ -28,6 +27,7 @@ import { useTranslation } from 'react-i18next';
 import { ExtensionSlot, formatDate, parseDate, showModal, useConfig, usePagination } from '@openmrs/esm-framework';
 import { OrdersDateRangePicker } from './orders-date-range-picker.component';
 import ListOrderDetails from './list-order-details.component';
+import TranslatedPagination from '../translated-pagination.component';
 import { useLabOrders } from '../../laboratory.resource';
 import { urgencyTagType, formatUrgencyLabel, urgencyPriority, getPatientIdentifier } from '../../utils';
 import type { FulfillerStatus, FlattenedOrder, Order } from '../../types';
@@ -373,9 +373,7 @@ const OrdersDataTable: React.FC<OrdersDataTableProps> = (props) => {
                 </div>
               ) : null}
               {rows.length > 0 && (
-                <Pagination
-                  forwardText={t('nextPage', 'Next page')}
-                  backwardText={t('previousPage', 'Previous page')}
+                <TranslatedPagination
                   page={currentPage}
                   pageSize={currentPageSize}
                   pageSizes={pageSizes}
