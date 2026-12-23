@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import {
   Accordion,
   AccordionItem,
+  Button,
   StructuredListBody,
   StructuredListCell,
   StructuredListRow,
@@ -11,7 +12,7 @@ import {
   Tag,
 } from '@carbon/react';
 import { capitalize } from 'lodash-es';
-import { ExtensionSlot, formatDate, parseDate } from '@openmrs/esm-framework';
+import { ExtensionSlot, formatDate, parseDate, showModal } from '@openmrs/esm-framework';
 import { urgencyTagType, formatUrgencyLabel } from '../../utils';
 import { type GroupedOrders } from '../../types';
 import styles from './list-order-details.scss';
@@ -40,6 +41,16 @@ const OrderDetailRow = ({ label, value }: OrderDetailsRowProps) => {
 const ListOrderDetails: React.FC<ListOrdersDetailsProps> = ({ groupedOrders }) => {
   const { t } = useTranslation();
   const originalOrders = groupedOrders?.originalOrders ?? [];
+
+  // Opens the edit modal with this order only, so the results form opens on the test the user clicked.
+  const handleEditResults = (order: (typeof originalOrders)[number]) => {
+    const dispose = showModal('edit-lab-results-modal', {
+      orders: [order],
+      closeModal: () => dispose(),
+      patient: order.patient,
+      workspaceName: 'lab-app-test-results-form-workspace',
+    });
+  };
 
   const getOrderReason = (order: (typeof originalOrders)[number]) => {
     if (order?.orderReason) {
@@ -122,6 +133,12 @@ const ListOrderDetails: React.FC<ListOrdersDetailsProps> = ({ groupedOrders }) =
                   <ExtensionSlot state={{ order: order }} name="add-lab-order-details-slot" />
                 </div>
               </>
+            ) : order.fulfillerStatus === 'COMPLETED' ? (
+              <div className={styles.testsOrderedActions}>
+                <Button kind="tertiary" size="sm" onClick={() => handleEditResults(order)}>
+                  {t('editResults', 'Edit results')}
+                </Button>
+              </div>
             ) : order.fulfillerStatus === 'IN_PROGRESS' ? (
               <>
                 <div className={styles.testsOrderedActions}>
