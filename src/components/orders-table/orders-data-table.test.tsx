@@ -392,6 +392,28 @@ describe('OrdersDataTable', () => {
     expect(dataRows[0]).toHaveTextContent('1 Scheduled');
   });
 
+  it.each([
+    ['a patient name', 'Bob Dylan '],
+    ['a patient ID', ' PAT-002'],
+    ['an order number', 'ORD-003\t'],
+  ])('ignores the spaces around %s in the search', async (_, searchText) => {
+    const user = userEvent.setup();
+    mockUseConfig.mockReturnValue({
+      ...getDefaultsFromConfigSchema<Config>(configSchema),
+      labTableColumns: ['name', 'patientId'],
+      patientIdIdentifierTypeUuid: 'identifier-type-uuid-1',
+    });
+
+    render(<OrdersDataTable />);
+    expect(screen.getByText('Pete Seeger')).toBeInTheDocument();
+
+    await user.click(screen.getByPlaceholderText('Search this list'));
+    await user.paste(searchText);
+
+    expect(screen.getByText('Bob Dylan')).toBeInTheDocument();
+    expect(screen.queryByText('Pete Seeger')).not.toBeInTheDocument();
+  });
+
   it('should show patient identifier if it is configured', () => {
     mockUseConfig.mockReturnValue({
       ...getDefaultsFromConfigSchema(configSchema),

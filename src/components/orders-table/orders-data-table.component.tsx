@@ -162,8 +162,9 @@ const OrdersDataTable: React.FC<OrdersDataTableProps> = (props) => {
   }, [flattenedLabOrders, labOrders, patientIdIdentifierTypeUuid, usePreferredPatientIdentifier]);
 
   const searchResults = useMemo(() => {
-    if (searchString && searchString.trim() !== '') {
-      const lowerSearchString = searchString.toLowerCase();
+    // Pasted and scanned text often has a space or a tab at the end
+    const lowerSearchString = searchString.trim().toLowerCase();
+    if (lowerSearchString) {
       return groupedOrdersByPatient.filter(
         (orderGroup) =>
           (labTableColumns.includes('name') && orderGroup.patientName?.toLowerCase().includes(lowerSearchString)) ||
